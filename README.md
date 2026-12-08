@@ -12,11 +12,17 @@ Research Question: Does the global spatial distribution of recorded killer whale
   Alternative   Hypothesis (H_1): The geographic distribution of recorded summer killer whale occurrences shifts across years due to ecological drivers and/or spatial changes in observer effort.
   
 Repository Architecture:
+
   Techniques-project/
+  
   ├── Techniques project.Rproj   # RStudio Project file ensuring relative path reproducibility
+  
   ├── Orcas.qmd                  # Primary Quarto analysis script and report pipeline
+  
   ├── Orcas.Rmd                  # Supporting R Markdown analysis script
+  
   ├── outputs/                   # Exported high-resolution spatial maps, trend plots, and summary tables
+  
   └── .gitignore                 # Git exclusions for temporary session and rendering artifacts
   
 Dataset Origin & Provenance:
