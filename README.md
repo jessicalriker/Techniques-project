@@ -7,10 +7,13 @@ Course: MB5370 – Techniques in Marine Science I (James Cook University)
 Repository: jessicalriker/Techniques-project
 
 Project Overview & Research Question: 
+
 This repository contains a reproducible R and Quarto workflow investigating global spatial-temporal patterns in summer killer whale (Orcinus orca) occurrences across both hemispheres over an 11-year modern period (2015–2025).
 
 Research Question: Does the global spatial distribution of recorded killer whale occurrences during summer remain consistent between 2015 and 2025?
+
   Null Hypothesis (H_0): The geographic distribution of recorded summer killer whale occurrences does not differ substantially between years.
+  
   Alternative   Hypothesis (H_1): The geographic distribution of recorded summer killer whale occurrences shifts across years due to ecological drivers and/or spatial changes in observer effort.
   
 Repository Architecture:
@@ -36,14 +39,19 @@ Data Structure: Global, georeferenced presence-only occurrence records compiled 
 Sample Sizes & Filtering:
 
 Raw Dataset (orcas): 38,822 occurrence records across 176 variables (spanning 1783–2026).
+
 Cleaned Dataset (orcas_clean): Standardized ISO dates (observation_date), extracted year and month, and removed records missing temporal or geographic coordinates (decimalLatitude, decimalLongitude).
+
 Focal Summer Subset (orcas_summer): 11,471 seasonal records across 2015–2025, defined ecologically by hemisphere: 
+  
   Northern Hemisphere Summer: June, July, August 
+  
   Southern Hemisphere Summer: December, January, February
 
 Analytical Workflow & Key Methods:
 
 Programmatic Acquisition & Wrangling: Queried OBIS via robis and cleaned temporal and spatial fields using tidyverse (dplyr, lubridate, tidyr).
+
 Austral Summer Standardization (summer_year): Because Southern Hemisphere summer (December–February) spans two calendar years, January and February records in the Southern Hemisphere were shifted back to year - 1 (e.g., December 2015–February 2016 is grouped as summer_year = 2015). This preserves continuous austral summers for valid year-for-year comparisons against Northern Hemisphere boreal summers.
 
 Modular Aggregation (summarise_orca_summer()): Built a custom, defensive R function incorporating stop() input validation to filter by hemisphere ("Northern" or "Southern"), group by summer_year, and compute annual sample sizes (record_count) and spatial centroids (mean_latitude, mean_longitude).
