@@ -1,4 +1,5 @@
-Whale They Return? Investigating Seasonal Orca Distribution Across Multiple Years
+# Whale They Return? Investigating Seasonal Orca Distribution Across Multiple Years
+
 Author: Jessica Riker
 Course: MB5370 – Techniques in Marine Science I (James Cook University)
 Repository: jessicalriker/Techniques-project
